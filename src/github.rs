@@ -506,6 +506,7 @@ pub fn cli(args: Vec<String>) -> Result<(), String> {
             }
             Ok(())
         }
+        "components" => crate::catalog::display(&args[1..]),
         "tasks" if args.len() == 1 => {
             let mut tasks: Vec<_> = all("issues?state=open&labels=phase%3A1,status%3Aready")?
                 .into_iter()
@@ -563,7 +564,7 @@ pub fn cli(args: Vec<String>) -> Result<(), String> {
         "seed" if args.len() == 1 => seed(),
         _ => {
             println!(
-                "ri check [path] | tasks | session | claim ISSUE SESSION | renew ISSUE SESSION | release ISSUE SESSION | submit ISSUE SESSION PR_URL\nThe coordinate subcommand is server-side only; seed is for maintainers. Nothing runs in the background."
+                "ri check [path] | components [--json] [path] | tasks | session | claim ISSUE SESSION | renew ISSUE SESSION | release ISSUE SESSION | submit ISSUE SESSION PR_URL\nThe coordinate subcommand is server-side only; seed is for maintainers. Nothing runs in the background."
             );
             Ok(())
         }

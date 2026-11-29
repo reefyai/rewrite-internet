@@ -29,7 +29,7 @@ can live in separate repositories once their boundaries and evidence are ready.
 Rebuild deliberately; reuse pragmatically during the transition. Distinguish
 approved rewrite targets from supporting tools and shipped dependencies, preserve
 interoperability and user data, and escalate unclear tradeoffs to a human. See
-[the rebuild and reuse policy](docs/reuse.md).
+[the rebuild and reuse policy](docs/reuse.md) and [the component plan](docs/components.md).
 
 ## Checks
 
@@ -40,6 +40,7 @@ on contributor machines; task assignments are processed by GitHub Actions.
 cargo test --locked
 cargo run --locked -- check
 cargo run --locked -- tasks
+cargo run --locked -- components
 ```
 
 The checks validate JSON schemas, spec/evidence traceability and local Markdown

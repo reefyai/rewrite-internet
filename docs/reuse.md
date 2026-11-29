@@ -15,7 +15,8 @@ can be built, compared and independently verified before it takes over.
 | Protocol or data format | Preserve interoperability and user data unless an explicitly reviewed change justifies a compatibility break and provides a migration strategy. |
 
 These roles can overlap: a library can be a future rewrite target and a current
-shipped dependency. Record both in its component spec or reuse assessment.
+shipped dependency. Record both in its component spec or reuse assessment. The
+[component plan](components.md) records initial direction, not release readiness.
 
 ## Evaluate before choosing
 

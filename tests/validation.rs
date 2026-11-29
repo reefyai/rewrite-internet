@@ -165,3 +165,13 @@ fn rejects_symlinks_and_links_through_them() {
 fn repository_contract_is_consistent() {
     assert!(check(Path::new(env!("CARGO_MANIFEST_DIR"))).unwrap().ok);
 }
+
+#[test]
+fn rejects_invalid_optional_component_catalog() {
+    let f = Fixture::new();
+    f.write(
+        "catalog/components.json",
+        r#"{"schema_version":99,"components":[]}"#,
+    );
+    assert!(f.errors().contains("Unsupported catalog schema_version"));
+}

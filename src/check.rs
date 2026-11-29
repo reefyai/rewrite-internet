@@ -145,6 +145,11 @@ pub fn check(root: &Path) -> Result<Report, String> {
     let mut errors = Vec::new();
     let mut files = BTreeSet::new();
     walk(&root, &root, &mut files, &mut errors, 0)?;
+    if files.contains("catalog/components.json")
+        && let Err(error) = crate::catalog::load(&root)
+    {
+        errors.push(error);
+    }
     let spec_schema =
         jsonschema::validator_for(&serde_json::from_str::<Value>(SPEC).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
