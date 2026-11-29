@@ -7,6 +7,14 @@ Closes #___
 
 What artifact or finding does this add? Which acceptance criteria does it satisfy?
 
+## Reuse assessment
+
+Role: approved rewrite target, supporting tool, shipped dependency, or protocol/data
+format (roles can overlap). Existing options/sources, chosen approach, comparison
+baseline and dependency/operational cost. Reference the approved rewrite scope. Link a required human decision for
+unclear tradeoffs; see [the reuse policy](https://github.com/reefyai/rewrite-internet/blob/main/docs/reuse.md). For changes without
+such a choice, state not applicable and why.
+
 ## Validation
 
 Exact commands, source revision, observed results and limits. Attach or link

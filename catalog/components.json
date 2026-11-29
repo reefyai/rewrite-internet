@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "hardware-platform",
+      "name": "Hardware platform",
+      "domain": "foundation",
+      "disposition": "retain-initially",
+      "scope": "Keep the physical CPU, memory, storage, network and peripheral hardware; qualify a finite hardware matrix.",
+      "examples": [
+        "Existing supported devices"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "firmware-boot",
+      "name": "BIOS, UEFI, boot firmware and microcode",
+      "domain": "foundation",
+      "disposition": "retain-initially",
+      "scope": "Keep hardware-specific firmware and microcode initially; revisit only with suitable source, hardware access and validation.",
+      "examples": [
+        "BIOS / UEFI",
+        "Vendor firmware",
+        "CPU microcode"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "linux-kernel-drivers",
+      "name": "Linux kernel and device drivers",
+      "domain": "foundation",
+      "disposition": "retain-initially",
+      "scope": "Keep the kernel, drivers and hardware interfaces initially; userspace replacements must preserve required kernel contracts.",
+      "examples": [
+        "Linux"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "vendor-accelerators",
+      "name": "Vendor accelerator support",
+      "domain": "foundation",
+      "disposition": "retain-initially",
+      "scope": "Keep required GPU/NPU firmware, drivers and vendor runtime dependencies initially; account for shipped dependencies and isolate their interfaces.",
+      "examples": [
+        "Vendor GPU / NPU stacks"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "reefy-host-delivery",
+      "name": "Reefy host and A/B delivery",
+      "domain": "delivery",
+      "disposition": "retain-initially",
+      "scope": "Use Reefy as the initial immutable Linux host and recovery/update foundation. Replace userspace components incrementally; retain code/data separation and tested migrations.",
+      "examples": [
+        "Reefy OS",
+        "Reefy Apps"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "rust-build-toolchain",
+      "name": "Rust compiler and build tooling",
+      "domain": "engineering",
+      "disposition": "supporting-tool",
+      "scope": "Use the existing Rust toolchain and Cargo to build and test RI. Compiler/build tooling may become scoped rewrite targets later; no compiler rewrite is currently authorized.",
+      "examples": [
+        "rustc",
+        "Cargo",
+        "Existing compiler backends"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "source-hosting-ci",
+      "name": "Source control, task hosting and CI",
+      "domain": "engineering",
+      "disposition": "supporting-tool",
+      "scope": "Use the existing source, issue, PR and CI services while coordinating work; preserve independent acceptance and production-secret separation.",
+      "examples": [
+        "Git",
+        "GitHub",
+        "GitHub Actions"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "ri-coordination-catalog",
+      "name": "RI coordination and component catalog",
+      "domain": "engineering",
+      "disposition": "supporting-tool",
+      "scope": "Use and evolve the existing Rust CLI and serde/serde_json for local catalog files, task coordination and checks. No catalog daemon or new dependency is required.",
+      "examples": [
+        "Existing ri CLI",
+        "serde",
+        "serde_json"
+      ],
+      "implementation_repository": "https://github.com/reefyai/rewrite-internet"
+    },
+    {
+      "id": "verification-toolchain",
+      "name": "Independent verification tools",
+      "domain": "engineering",
+      "disposition": "supporting-tool",
+      "scope": "Use existing test, fuzzing, static-analysis and formal-check tools where appropriate. Retain independent baselines while replacing tools within separately reviewed scopes.",
+      "examples": [
+        "Rust test harness",
+        "Fuzzers",
+        "Static analyzers",
+        "Formal checkers"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "virtual-hardware-testing",
+      "name": "Virtual and real-hardware testing",
+      "domain": "engineering",
+      "disposition": "supporting-tool",
+      "scope": "Use QEMU and a finite approved real-hardware matrix when required. Running tests does not authorize fleet access or external attacks.",
+      "examples": [
+        "QEMU",
+        "Approved test hardware"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "project-web-infrastructure",
+      "name": "Public website and submission infrastructure",
+      "domain": "project-infrastructure",
+      "disposition": "supporting-tool",
+      "scope": "Keep the current website delivery, form storage and email integrations working during the effort; avoid coupling component runtimes to those hosted services.",
+      "examples": [
+        "Cloudflare Workers / D1",
+        "OpenMail",
+        "Existing site assets"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "system-services",
+      "name": "Userspace system services",
+      "domain": "system",
+      "disposition": "rewrite-target",
+      "scope": "Replace bounded init/job scheduling, utilities, identity, secrets, storage/backup and other userspace services with specified Rust components.",
+      "examples": [
+        "systemd",
+        "cron",
+        "Core utilities"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "isolation-containers",
+      "name": "Isolation, runtimes and app packaging",
+      "domain": "system",
+      "disposition": "rewrite-target",
+      "scope": "Evaluate and replace userspace isolation/runtime and packaging components in bounded scopes. Reefy Apps/OCI/Wasm/process boundaries remain an architecture decision, not a commitment to remove isolation.",
+      "examples": [
+        "OCI runtimes",
+        "Reefy Apps",
+        "Wasm runtimes"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "cluster-orchestration",
+      "name": "Cluster orchestration",
+      "domain": "system",
+      "disposition": "rewrite-target",
+      "scope": "Develop replacements for cluster scheduling, reconciliation and workload lifecycle after interface, failure and upgrade contracts are specified.",
+      "examples": [
+        "Kubernetes"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "network-web",
+      "name": "Networking, DNS, DHCP, proxies and web services",
+      "domain": "network",
+      "disposition": "rewrite-target",
+      "scope": "Replace bounded userspace network services and protocol implementations; preserve interoperability and resource/security limits.",
+      "examples": [
+        "Hickory DNS",
+        "Kea",
+        "NGINX",
+        "Pingora"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "monitoring",
+      "name": "Monitoring and observability",
+      "domain": "network",
+      "disposition": "rewrite-target",
+      "scope": "Replace collectors, telemetry pipelines, querying, dashboards and alerting in bounded components with versioned data contracts.",
+      "examples": [
+        "Grafana",
+        "Prometheus",
+        "OpenTelemetry"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "databases-data",
+      "name": "Databases and data systems",
+      "domain": "data",
+      "disposition": "rewrite-target",
+      "scope": "Replace scoped transactional, cache, search and analytical components with independent correctness, migration, backup and restore evidence.",
+      "examples": [
+        "PostgreSQL",
+        "SQLite",
+        "Redis",
+        "Search engines"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "ai-backends",
+      "name": "AI inference and application backends",
+      "domain": "applications",
+      "disposition": "rewrite-target",
+      "scope": "Replace scoped inference, serving and backend components above retained hardware support; define authorization and data access boundaries.",
+      "examples": [
+        "LLM inference engines",
+        "Existing backend services"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "web-frameworks",
+      "name": "Web and application frameworks",
+      "domain": "applications",
+      "disposition": "rewrite-target",
+      "scope": "Define a coherent application/web framework and runtime boundary; decide browser JavaScript interoperability and any Rust/Wasm boundary explicitly.",
+      "examples": [
+        "Existing JavaScript frameworks",
+        "Web runtimes"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "desktop-browser",
+      "name": "Desktop, browser and native GUI",
+      "domain": "desktop",
+      "disposition": "rewrite-target",
+      "scope": "Replace userspace windowing, browser/engine and native application components incrementally with web compatibility and accessibility gates.",
+      "examples": [
+        "Window managers",
+        "Chromium",
+        "Servo",
+        "Native GUI applications"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "business-apps",
+      "name": "Business applications",
+      "domain": "applications",
+      "disposition": "rewrite-target",
+      "scope": "Develop replacements for CRM, ERP, support, finance and collaboration capabilities; preserve business data, permissions and import/export behavior.",
+      "examples": [
+        "CRM systems",
+        "ERP systems",
+        "Collaboration tools"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "messaging-social",
+      "name": "Messaging and social platforms",
+      "domain": "applications",
+      "disposition": "rewrite-target",
+      "scope": "Rebuild messaging, calls, communities and social software capabilities with explicit privacy, encryption, interoperability and data portability requirements.",
+      "examples": [
+        "Telegram",
+        "Signal",
+        "X",
+        "Mastodon"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "media-streaming",
+      "name": "Media, streaming and camera applications",
+      "domain": "applications",
+      "disposition": "rewrite-target",
+      "scope": "Replace scoped codec/container/pipeline, playback/delivery and camera/NVR capabilities with format and hardware-acceleration evidence. Reference services are capability baselines, not assets we control.",
+      "examples": [
+        "FFmpeg",
+        "GStreamer",
+        "YouTube",
+        "Netflix",
+        "Frigate"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "scientific-software",
+      "name": "Scientific and simulation software",
+      "domain": "science",
+      "disposition": "rewrite-target",
+      "scope": "Replace bounded simulation, numerical and research workflow components with scientific accuracy, reproducibility and data/model preservation gates.",
+      "examples": [
+        "Isaac Sim",
+        "MuJoCo",
+        "SciPy",
+        "OpenFOAM"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity products and analysis tools",
+      "domain": "security",
+      "disposition": "rewrite-target",
+      "scope": "Rebuild scoped network/endpoint defense, application analysis and detection/response capabilities while retaining independent verification tools and corpora.",
+      "examples": [
+        "Suricata",
+        "Zeek",
+        "Falco",
+        "Semgrep",
+        "CodeQL"
+      ],
+      "implementation_repository": null
+    },
+    {
+      "id": "backstage",
+      "name": "Backstage platform and catalog descriptors",
+      "domain": "project-infrastructure",
+      "disposition": "not-adopted",
+      "scope": "Keep both the Backstage application and descriptor format out for now. Use the existing RI Rust CLI and JSON files; reconsider only through an explicit human decision.",
+      "examples": [
+        "Backstage"
+      ],
+      "implementation_repository": null
+    }
+  ]
+}

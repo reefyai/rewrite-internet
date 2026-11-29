@@ -10,6 +10,12 @@ operational decisions. Use the decision template: one question, sources,
 alternatives, recommendation, impacted requirements and requested decision.
 Silence does not approve a consequential change.
 
+Follow [the rebuild and reuse policy](reuse.md): distinguish approved rewrite
+targets, supporting tools and shipped dependencies. Agents record routine choices
+within delegated scope; unclear scope or dependency tradeoffs require an explicit
+human decision before dependent implementation proceeds. Existing software does
+not veto an already approved rewrite.
+
 Routine formatting and structural validation are automated. Maintainers review
 merges and can delegate bounded areas to qualified reviewers as participation
 grows. Initially repository ownership is not proof of domain expertise. Track

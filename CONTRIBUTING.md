@@ -23,6 +23,9 @@ independently checked work at scale. Read [the current phase](docs/phase-1.md).
    `cargo test --locked` and `cargo run --locked -- check`.
    Reuse [templates](templates/) and stable requirement IDs. Include sources,
    acceptance mapping and honest validation. Use only synthetic fixtures.
+   Follow [rebuild and reuse policy](docs/reuse.md): identify rewrite targets,
+   supporting tools and shipped dependencies; compare existing options and costs.
+   Escalate unclear scope or tradeoffs before proceeding with the dependent choice.
 6. Push to your fork and open a PR against `reefyai/rewrite-internet:main` using
    the [PR template](.github/pull_request_template.md). Include `Closes #N`, the
    task ID, commands, results, limits and any question requiring an expert.
