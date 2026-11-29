@@ -26,6 +26,11 @@ is the initial foundation for shipping and recovering builds on real devices.
 This repository holds shared contracts and work coordination. Implementations
 can live in separate repositories once their boundaries and evidence are ready.
 
+Rebuild deliberately; reuse pragmatically during the transition. Distinguish
+approved rewrite targets from supporting tools and shipped dependencies, preserve
+interoperability and user data, and escalate unclear tradeoffs to a human. See
+[the rebuild and reuse policy](docs/reuse.md).
+
 ## Checks
 
 Rust/Cargo runs the document checks and coordination CLI. No daemon is installed
