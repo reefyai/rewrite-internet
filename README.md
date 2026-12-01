@@ -26,6 +26,9 @@ is the initial foundation for shipping and recovering builds on real devices.
 This repository holds shared contracts and work coordination. Implementations
 can live in separate repositories once their boundaries and evidence are ready.
 
+We track external examples of agent collaboration and what they suggest for our
+process in the [Grok Build rewrite case study](docs/case-studies/grok-build-agents-window.md).
+
 ## Checks
 
 Rust/Cargo runs the document checks and coordination CLI. No daemon is installed
